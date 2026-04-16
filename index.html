@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>PlantPal — Plant Care & Watering Reminder</title>
+    <meta name="description" content="Never kill a plant again. Simple watering reminders for your houseplants.">
+    <meta name="theme-color" content="#14532d">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%2314532d' width='100' height='100' rx='20'/><text x='50' y='68' text-anchor='middle' fill='%234ade80' font-size='50'>🌱</text></svg>">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <h1 class="logo">Plant<span class="accent">Pal</span></h1>
+        <div class="header-right">
+            <button class="icon-btn" id="lang-btn">🌐</button>
+        </div>
+    </header>
+
+    <!-- Language Modal -->
+    <div class="modal-overlay" id="lang-modal">
+        <div class="modal">
+            <h2 data-i18n="selectLanguage">Select Language</h2>
+            <div class="lang-grid">
+                <button class="lang-btn" data-lang="en">English</button>
+                <button class="lang-btn" data-lang="zh">中文</button>
+                <button class="lang-btn" data-lang="es">Español</button>
+                <button class="lang-btn" data-lang="ja">日本語</button>
+                <button class="lang-btn" data-lang="de">Deutsch</button>
+                <button class="lang-btn" data-lang="fr">Français</button>
+            </div>
+            <button class="btn-secondary modal-close" data-i18n="cancel">Cancel</button>
+        </div>
+    </div>
+
+    <!-- Add Plant Modal -->
+    <div class="modal-overlay" id="plant-modal">
+        <div class="modal">
+            <h2 id="plant-modal-title" data-i18n="addPlant">Add Plant</h2>
+            <form id="plant-form">
+                <input type="hidden" id="plant-id">
+                <div class="form-group">
+                    <label data-i18n="plantName">Plant Name</label>
+                    <input type="text" id="p-name" required placeholder="Monstera, Snake Plant...">
+                </div>
+                <div class="form-group">
+                    <label data-i18n="plantType">Type</label>
+                    <select id="p-type">
+                        <option value="flower">🌸 Flower</option>
+                        <option value="succulent">🌵 Succulent</option>
+                        <option value="fern">🌿 Fern</option>
+                        <option value="tropical">🌴 Tropical</option>
+                        <option value="herb">🍃 Herb</option>
+                        <option value="tree">🌳 Tree</option>
+                        <option value="other">🌱 Other</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="location">Location</label>
+                    <select id="p-location">
+                        <option value="living">Living Room</option>
+                        <option value="bedroom">Bedroom</option>
+                        <option value="kitchen">Kitchen</option>
+                        <option value="bathroom">Bathroom</option>
+                        <option value="office">Office</option>
+                        <option value="balcony">Balcony</option>
+                        <option value="garden">Garden</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label data-i18n="waterEvery">Water Every</label>
+                        <input type="number" id="p-freq" min="1" max="90" value="7" required>
+                        <small data-i18n="daysHint">days</small>
+                    </div>
+                    <div class="form-group">
+                        <label data-i18n="lastWatered">Last Watered</label>
+                        <input type="date" id="p-last" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label data-i18n="notes">Notes (optional)</label>
+                    <input type="text" id="p-notes" placeholder="Likes indirect light...">
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary modal-close" data-i18n="cancel">Cancel</button>
+                    <button type="submit" class="btn-primary" data-i18n="save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <main class="main">
+        <!-- Stats -->
+        <section class="stats-row">
+            <div class="stat-chip">
+                <span class="stat-num" id="total-plants">0</span>
+                <span class="stat-label" data-i18n="plants">plants</span>
+            </div>
+            <div class="stat-chip stat-needs-water">
+                <span class="stat-num" id="need-water">0</span>
+                <span class="stat-label" data-i18n="needWater">need water</span>
+            </div>
+            <div class="stat-chip">
+                <span class="stat-num" id="watered-today">0</span>
+                <span class="stat-label" data-i18n="wateredToday">watered today</span>
+            </div>
+        </section>
+
+        <!-- Filter -->
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all" data-i18n="all">All</button>
+            <button class="filter-btn" data-filter="thirsty" data-i18n="thirsty">Thirsty!</button>
+            <button class="filter-btn" data-filter="okay" data-i18n="happy">Happy</button>
+        </div>
+
+        <!-- Plant List -->
+        <section class="plant-grid" id="plant-grid">
+            <div class="empty-state" id="empty-state">
+                <div class="empty-icon">🌱</div>
+                <p data-i18n="emptyState">No plants yet. Tap + to add your first plant!</p>
+            </div>
+        </section>
+    </main>
+
+    <button class="fab" id="add-btn">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
